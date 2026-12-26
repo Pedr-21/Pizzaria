@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria Vitória</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <svg style="display:none" aria-hidden="true">
+        <symbol id="icone-louro" viewBox="0 0 60 60">
+            <path d="M6 54 Q 10 34 28 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="10" cy="46" rx="6" ry="2.6" transform="rotate(-52 10 46)" fill="currentColor"/>
+            <ellipse cx="15" cy="36" rx="6.4" ry="2.7" transform="rotate(-42 15 36)" fill="currentColor"/>
+            <ellipse cx="20.5" cy="26" rx="6.6" ry="2.8" transform="rotate(-32 20.5 26)" fill="currentColor"/>
+            <ellipse cx="25.5" cy="16" rx="6" ry="2.6" transform="rotate(-22 25.5 16)" fill="currentColor"/>
+            <ellipse cx="28.5" cy="8" rx="4.6" ry="2.2" transform="rotate(-8 28.5 8)" fill="currentColor"/>
+        </symbol>
+    </svg>
+
+    <!-- ===== NAVBAR FIXA SÓLIDA ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <a href="index.html">
+                <svg class="louro louro-esq" viewBox="0 0 60 60" aria-hidden="true"><use href="#icone-louro"></use></svg>
+                <span class="nav-logo-texto">PIZZARIA <span class="nav-logo-destaque">VITÓRIA</span></span>
+                <svg class="louro louro-dir" viewBox="0 0 60 60" aria-hidden="true"><use href="#icone-louro"></use></svg>
+            </a>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="ativo">Home</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="#contato">Contato</a>
+        </div>
+
+        <div class="nav-acoes">
+            <button type="button" class="btn-carrinho" onclick="toggleCarrinho()" aria-label="Abrir carrinho">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="carrinho-count">0</span>
+            </button>
+            <a href="cardapio.html" class="btn-peca-aqui">Peça aqui</a>
+        </div>
+    </nav>
+
+    <!-- ===== CARRINHO LATERAL ===== -->
+    <div class="carrinho-overlay" id="carrinhoOverlay" onclick="toggleCarrinho()"></div>
+    <div class="carrinho-lateral" id="carrinhoLateral">
+        <div class="carrinho-header">
+            <h3>Seu Pedido</h3>
+            <button type="button" onclick="toggleCarrinho()">✕</button>
+        </div>
+        <div class="carrinho-itens" id="carrinhoItens">
+            <p class="carrinho-vazio">Seu carrinho está vazio 🍕</p>
+        </div>
+        <div class="carrinho-footer">
+            <div class="carrinho-dados">
+                <input type="text" id="pedidoEndereco" placeholder="Endereço / Bairro / Nº">
+                <select id="pedidoPagamento">
+                    <option value="Pix">Pagamento: Pix</option>
+                    <option value="Cartão">Pagamento: Cartão</option>
+                    <option value="Dinheiro">Pagamento: Dinheiro</option>
+                </select>
+                <textarea id="pedidoObs" rows="2" placeholder="Observações (ex: sem cebola, troco para 50...)"></textarea>
+            </div>
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <span id="carrinhoTotal">R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-finalizar" onclick="finalizarPedido()">Finalizar pelo WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- ===== PROMOÇÃO EM DESTAQUE ===== -->
+    <section class="hero-promocao" id="home">
+        <div class="promo-container">
+            <div class="promo-slides">
+                <div class="slide ativo" style="background-image: url('imagens/promocao04.jpg')">
+                    <div class="promo-overlay"></div>
+                    <div class="promo-conteudo">
+                        <span class="promo-selo">🔥 Promoção da Semana</span>
+                        <h1 class="promo-titulo">Compre 1 Grande<br><span>e ganhe o Refri!</span></h1>
+                        <p class="promo-texto">Peça qualquer pizza tradicional grande hoje pelo WhatsApp e receba um refrigerante gelado por nossa conta.</p>
+                        <div class="promo-botoes">
+                            <a href="cardapio.html" class="btn-promo-principal">Ver Cardápio</a>
+                            <button type="button" class="btn-promo-secundario" onclick="adicionarAoCarrinho('Portuguesa (Grande)', 45.00, this)">+ Adicionar Portuguesa</button>
+                        </div>
+                        <small class="promo-obs">Consulte disponibilidade e taxa de entrega.</small>
+                    </div>
+                </div>
+
+                <div class="slide" style="background-image: url('imagens/promocao01.avif')">
+                    <div class="promo-overlay"></div>
+                    <div class="promo-conteudo">
+                        <span class="promo-selo">⭐ Mais Pedida</span>
+                        <h2 class="promo-titulo">Artesanal<br><span>Feita no Forno a Lenha</span></h2>
+                        <p class="promo-texto">Massa leve, ingredientes selecionados e aquele sabor que chega quentinho na sua casa.</p>
+                        <div class="promo-botoes">
+                            <a href="cardapio.html" class="btn-promo-principal">Pedir Agora</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="promo-seta prev" onclick="mudarSlide(-1)" aria-label="Anterior">&#10094;</button>
+            <button type="button" class="promo-seta next" onclick="mudarSlide(1)" aria-label="Próximo">&#10095;</button>
+
+            <div class="hero-dots" id="heroDots">
+                <span class="dot ativo" onclick="irParaSlide(0)"></span>
+                <span class="dot" onclick="irParaSlide(1)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section class="sobre" id="sobre">
+        <div class="sobre-texto reveal">
+            <p class="secao-label">Sobre nós</p>
+            <h2>Feita com amor,<br>servida com vitória.</h2>
+            <p>Somos uma pizzaria apaixonada pela arte de fazer pizzas. Cada ingrediente é escolhido com cuidado, cada massa sovada com carinho, para que você tenha a melhor experiência gastronômica possível.</p>
+            <a href="cardapio.html" class="btn-outline">Conheça nossas pizzas</a>
+        </div>
+        <div class="sobre-imagem reveal">
+            <img src="imagens/cardapio03.jpg" alt="Sobre a Pizzaria Vitória" class="sobre-foto">
+        </div>
+    </section>
+
+    <!-- ===== DESTAQUES DO CARDÁPIO ===== -->
+    <section class="pizzas-secao" id="pizzas">
+        <p class="secao-label centro reveal">Cardápio</p>
+        <h2 class="titulo-secao centro reveal">Nossas Pizzas</h2>
+        <div class="divisor-louro reveal" aria-hidden="true">
+            <svg class="louro" viewBox="0 0 60 60"><use href="#icone-louro"></use></svg>
+            <span class="divisor-ponto"></span>
+            <svg class="louro louro-dir" viewBox="0 0 60 60"><use href="#icone-louro"></use></svg>
+        </div>
+
+        <div class="menu-container">
+            <h3 class="menu-subtitulo reveal">Mais Pedidas</h3>
+
+            <div class="grade-pizzas">
+                <article class="card-pizza reveal">
+                    <div class="card-img-wrap">
+                        <span class="card-badge">Mais Pedida</span>
+                        <img src="imagens/cardapio01.jpg" alt="Pizza Calabresa">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h4 class="nome-pizza">Calabresa</h4>
+                            <p class="desc-pizza">Molho artesanal, mussarela, calabresa fatiada, cebola roxa e orégano.</p>
+                        </div>
+                        <div class="card-acoes">
+                            <span class="preco-pizza">R$ 42,00</span>
+                            <button type="button" class="btn-adicionar" onclick="adicionarAoCarrinho('Calabresa (Grande)', 42.00, this)">+ Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-pizza reveal">
+                    <div class="card-img-wrap">
+                        <img src="imagens/cardapio02.jpg" alt="Pizza Mussarela">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h4 class="nome-pizza">Mussarela</h4>
+                            <p class="desc-pizza">Molho artesanal, mussarela especial, rodelas de tomate fresco e orégano.</p>
+                        </div>
+                        <div class="card-acoes">
+                            <span class="preco-pizza">R$ 40,00</span>
+                            <button type="button" class="btn-adicionar" onclick="adicionarAoCarrinho('Mussarela (Grande)', 40.00, this)">+ Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-pizza reveal">
+                    <div class="card-img-wrap">
+                        <span class="card-badge">Especial</span>
+                        <img src="imagens/cardapio03.jpg" alt="Pizza Frango">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h4 class="nome-pizza">Frango</h4>
+                            <p class="desc-pizza">Molho artesanal, frango desfiado temperado, mussarela, requeijão cremoso e orégano.</p>
+                        </div>
+                        <div class="card-acoes">
+                            <span class="preco-pizza">R$ 44,00</span>
+                            <button type="button" class="btn-adicionar" onclick="adicionarAoCarrinho('Frango (Grande)', 44.00, this)">+ Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card-pizza reveal">
+                    <div class="card-img-wrap">
+                        <img src="imagens/cardapio04.jpg" alt="Pizza Portuguesa">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-topo">
+                            <h4 class="nome-pizza">Portuguesa</h4>
+                            <p class="desc-pizza">Molho artesanal, mussarela, presunto, ovos, cebola, azeitonas e orégano.</p>
+                        </div>
+                        <div class="card-acoes">
+                            <span class="preco-pizza">R$ 45,00</span>
+                            <button type="button" class="btn-adicionar" onclick="adicionarAoCarrinho('Portuguesa (Grande)', 45.00, this)">+ Adicionar</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="ver-todos-wrap reveal">
+                <a href="cardapio.html" class="btn-outline">Ver Cardápio Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BANNER DELIVERY ===== -->
+    <section class="banner-delivery">
+        <div class="banner-content reveal">
+            <p class="secao-label">Delivery</p>
+            <h2>Peça pelo WhatsApp!</h2>
+            <p>Rápido, fácil e sem complicação. Fale com a gente e receba sua pizza fresquinha em casa.</p>
+            <a href="https://wa.me/559885792753" target="_blank" class="btn-hero">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32" style="vertical-align:middle; margin-right:8px;">
+                    <path fill="#fff" d="M16 0C7.163 0 0 7.163 0 16c0 2.833.737 5.49 2.027 7.8L0 32l8.395-2.002A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.2a13.14 13.14 0 0 1-6.694-1.832l-.48-.285-4.98 1.187 1.235-4.863-.314-.5A13.16 13.16 0 0 1 2.8 16C2.8 8.71 8.71 2.8 16 2.8S29.2 8.71 29.2 16 23.29 29.2 16 29.2zm7.07-9.77c-.387-.194-2.286-1.128-2.64-1.257-.354-.13-.612-.194-.87.194-.257.387-1.0 1.257-1.224 1.515-.225.257-.45.29-.837.097-.387-.194-1.634-.602-3.112-1.92-1.15-1.025-1.926-2.29-2.152-2.677-.225-.387-.024-.596.17-.788.173-.173.387-.45.58-.676.193-.225.257-.387.387-.645.13-.257.065-.484-.032-.676-.097-.194-.87-2.096-1.192-2.87-.314-.753-.633-.65-.87-.663l-.74-.013c-.257 0-.676.097-1.03.484-.354.387-1.353 1.322-1.353 3.224s1.386 3.74 1.58 3.997c.193.258 2.73 4.168 6.614 5.843.924.399 1.645.637 2.207.815.927.295 1.77.254 2.437.154.743-.11 2.286-.934 2.609-1.836.322-.902.322-1.675.225-1.836-.096-.16-.354-.257-.74-.45z"/>
+                </svg>
+                Chamar no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="contato-secao" id="contato">
+        <p class="secao-label centro">Fale conosco</p>
+        <h2 class="titulo-secao centro">Contato</h2>
+        <div class="contato-grid">
+            <div class="contato-item reveal">
+                <div class="contato-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+                        <path fill="#25D366" d="M16 0C7.163 0 0 7.163 0 16c0 2.833.737 5.49 2.027 7.8L0 32l8.395-2.002A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.2a13.14 13.14 0 0 1-6.694-1.832l-.48-.285-4.98 1.187 1.235-4.863-.314-.5A13.16 13.16 0 0 1 2.8 16C2.8 8.71 8.71 2.8 16 2.8S29.2 8.71 29.2 16 23.29 29.2 16 29.2zm7.07-9.77c-.387-.194-2.286-1.128-2.64-1.257-.354-.13-.612-.194-.87.194-.257.387-1.0 1.257-1.224 1.515-.225.257-.45.29-.837.097-.387-.194-1.634-.602-3.112-1.92-1.15-1.025-1.926-2.29-2.152-2.677-.225-.387-.024-.596.17-.788.173-.173.387-.45.58-.676.193-.225.257-.387.387-.645.13-.257.065-.484-.032-.676-.097-.194-.87-2.096-1.192-2.87-.314-.753-.633-.65-.87-.663l-.74-.013c-.257 0-.676.097-1.03.484-.354.387-1.353 1.322-1.353 3.224s1.386 3.74 1.58 3.997c.193.258 2.73 4.168 6.614 5.843.924.399 1.645.637 2.207.815.927.295 1.77.254 2.437.154.743-.11 2.286-.934 2.609-1.836.322-.902.322-1.675.225-1.836-.096-.16-.354-.257-.74-.45z"/>
+                    </svg>
+                </div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/559885792753" target="_blank">(98) 8579-2753</a>
+            </div>
+            <div class="contato-item reveal">
+                <div class="contato-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                        <path fill="#cf9a45" d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </div>
+                <h3>E-mail</h3>
+                <a href="mailto:atendimento@pizzariavitoria.com">atendimento@pizzariavitoria.com</a>
+            </div>
+            <div class="contato-item reveal">
+                <div class="contato-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#cf9a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Funcionamento</h3>
+                <span id="statusFuncionamento" class="status-badge">Verificando...</span>
+                <p>Seg a Sex: 17h às 22h</p>
+                <p>Sáb e Dom: 15h às 23h</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer class="rodape">
+        <div class="rodape-logo-wrap">
+            <svg class="louro" viewBox="0 0 60 60" aria-hidden="true"><use href="#icone-louro"></use></svg>
+            <div class="rodape-logo">PIZZARIA <span>VITÓRIA</span></div>
+            <svg class="louro louro-dir" viewBox="0 0 60 60" aria-hidden="true"><use href="#icone-louro"></use></svg>
+        </div>
+        <p class="rodape-frase">O sabor da vitória em cada fatia</p>
+        <div class="rodape-links">
+            <a href="index.html">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="cardapio.html">Cardápio</a>
+            <a href="#contato">Contato</a>
+        </div>
+        <p class="rodape-copy">© 2026 Pizzaria Vitória — Todos os direitos reservados</p>
+    </footer>
+
+    <!-- ===== BOTÃO FLUTUANTE WHATSAPP ===== -->
+    <a href="https://wa.me/559885792753" target="_blank" class="whatsapp-flutuante" aria-label="Falar no WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32">
+            <path fill="#fff" d="M16 0C7.163 0 0 7.163 0 16c0 2.833.737 5.49 2.027 7.8L0 32l8.395-2.002A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.2a13.14 13.14 0 0 1-6.694-1.832l-.48-.285-4.98 1.187 1.235-4.863-.314-.5A13.16 13.16 0 0 1 2.8 16C2.8 8.71 8.71 2.8 16 2.8S29.2 8.71 29.2 16 23.29 29.2 16 29.2zm7.07-9.77c-.387-.194-2.286-1.128-2.64-1.257-.354-.13-.612-.194-.87.194-.257.387-1.0 1.257-1.224 1.515-.225.257-.45.29-.837.097-.387-.194-1.634-.602-3.112-1.92-1.15-1.025-1.926-2.29-2.152-2.677-.225-.387-.024-.596.17-.788.173-.173.387-.45.58-.676.193-.225.257-.387.387-.645.13-.257.065-.484-.032-.676-.097-.194-.87-2.096-1.192-2.87-.314-.753-.633-.65-.87-.663l-.74-.013c-.257 0-.676.097-1.03.484-.354.387-1.353 1.322-1.353 3.224s1.386 3.74 1.58 3.997c.193.258 2.73 4.168 6.614 5.843.924.399 1.645.637 2.207.815.927.295 1.77.254 2.437.154.743-.11 2.286-.934 2.609-1.836.322-.902.322-1.675.225-1.836-.096-.16-.354-.257-.74-.45z"/>
+        </svg>
+    </a>
+
+    <div id="toastCarrinho" class="toast-carrinho" role="status" aria-live="polite"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
